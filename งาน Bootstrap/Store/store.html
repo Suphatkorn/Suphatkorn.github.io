@@ -1,0 +1,167 @@
+<!-- STORE TITLE -->
+<div class="text-center mb-5">
+  <h1 class="fw-bold">Online Store</h1>
+  <p class="lead text-muted">Product Showcase</p>
+</div>
+
+
+<div class="row g-4">
+
+  <!-- Product 1 -->
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm border-0 product-card">
+      <img src="Store/ProductIMG/product1.jpg" class="card-img-top p-3">
+      <div class="card-body d-flex flex-column">
+        <h5 class="card-title">Adidas Yeezy Slides Azure <br> (44UK)</h5>
+        <span class="badge bg-success mb-2 align-self-start">In Stock</span>
+        <p class="fw-bold text-primary">4,500 บาท</p>
+        
+        <button class="btn btn-outline-primary mt-auto"
+          onclick="openProduct(
+            'Adidas Yeezy Slides Azure 44UK',
+            'รองเท้าแตะดีไซน์เรียบง่าย ออกแบบโดยศิลปินชื่อดัง Kanye West ร่วมกับ Adidas',
+          '4,500 บาท',
+          'In Stock',
+          'product1.jpg'
+          )">
+          View Details
+        </button>
+        <button class="btn btn-outline-dark btn-lg"
+  onclick="addToCart(
+    'Adidas Yeezy Slides Azure',
+    '4,500 บาท'
+  )">
+  Add to Cart
+</button>
+      </div>
+    </div>
+  </div>
+
+  
+
+  <!-- Product 2 -->
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm border-0 product-card">
+      <img src="Store/ProductIMG/product2.jpg" class="card-img-top p-3">
+      <div class="card-body d-flex flex-column">
+        <h5 class="card-title">Onitsuka tiger Taichi REB (Kill Bill) (41.5UK)</h5>
+        <span class="badge bg-danger mb-2 align-self-start">Out of Stock</span>
+        <p class="fw-bold text-primary">9,500 บาท</p>
+        <button class="btn btn-outline-secondary mt-auto"
+          onclick="openProduct(
+            'Onitsuka Tiger Taichi REB (Kill Bill) 41.5UK',
+            'รองเท้า Tai Chi Reb ได้แรงบันดาลใจจาก ศิลปะไทชิ (Tai Chi) ซึ่งเป็นศิลปะจีนโบราณที่เน้นความสมดุล ความนุ่มลื่น และการเคลื่อนไหวอย่างกลมกลืน — และแนวคิดนี้สะท้อนถึงดีไซน์ของรองเท้าอย่างชัดเจน',
+            '9,500 บาท',
+            'Out of Stock',
+            'product2.jpg'
+          )">
+          View Details
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product 3 -->
+<div class="col-md-4">
+  <div class="card h-100 shadow-sm border-0 product-card">
+    <img src="Store/ProductIMG/product3.jpg" class="card-img-top p-3" alt="Nike x Stussy">
+    <div class="card-body d-flex flex-column">
+      <h5 class="card-title">Nike x Stussy Benassi Slides Off Noir <br> (44UK)</h5>
+
+      <span class="badge bg-success mb-2 align-self-start">In Stock</span>
+
+      <p class="fw-bold text-primary">7,800 บาท</p>
+
+      <button class="btn btn-outline-primary mt-auto"
+        onclick="openProduct(
+          'Nike x Stussy Benassi Slides Off Noir 44UK',
+          'เป็นรองเท้าเเตะสไลด์เเบบ slip-on ของ Nike ที่เป็นผลจากความร่วมมือระหว่าง Nike x Stussy ซึ่งเป็นแบรนด์สตรีทไฮเอนด์ดังจากแคลิฟอร์เนีย',
+          '7,800 บาท',
+          'In Stock',
+          'product3.jpg'
+        )">
+        View Details
+      </button>
+
+      <button class="btn btn-outline-dark btn-lg"
+  onclick="addToCart(
+    'Nike x Stussy Benassi Slides Off Noir 44UK',
+    '7,800 บาท'
+  )">
+  Add to Cart
+</button>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm mt-5">
+  <div class="card-body">
+    <h4 class="fw-bold mb-3">🛒 รถเข็นสินค้า</h4>
+
+    <ul id="cart-list" class="list-group mb-3"></ul>
+
+    <h5>
+      รวมทั้งหมด: <span id="total-price" class="text-primary">0</span> บาท
+    </h5>
+
+    <div class="d-flex gap-2 mt-3">
+      <button class="btn btn-danger" onclick="resetCart()">ล้างรถเข็น</button>
+      <button class="btn btn-success" disabled>ชำระเงิน</button>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<style>
+.product-card {
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,.15);
+}
+
+</style>
+
+<script>
+let cart = [];
+
+function addToCart(name, price) {
+  cart.push({
+    name: name,
+    price: Number(price)
+  });
+
+  updateCart();
+}
+
+function updateCart() {
+  const list = document.getElementById('cart-list');
+  const totalText = document.getElementById('total-price');
+
+  list.innerHTML = '';
+  let total = 0;
+
+  cart.forEach(item => {
+    total += item.price;
+
+    const li = document.createElement('li');
+    li.className = 'list-group-item d-flex justify-content-between';
+    li.innerHTML = `
+      ${item.name}
+      <span>${item.price.toLocaleString()} บาท</span>
+    `;
+    list.appendChild(li);
+  });
+
+  totalText.innerText = total.toLocaleString();
+}
+
+function resetCart() {
+  cart = [];
+  updateCart();
+
+alert('เพิ่มสินค้าแล้ว');
+}
+</script>
